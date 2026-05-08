@@ -4,6 +4,7 @@ cffi
 colorama
 cryptography
 enum34
+frida==17.9.1
 frida-tools
 idna
 ipaddress

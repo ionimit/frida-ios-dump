@@ -35,8 +35,8 @@ DUMP_JS = os.path.join(script_dir, 'dump.js')
 
 User = 'root'
 Password = 'alpine'
-Host = '192.168.0.12'
-Port = 22
+Host = 'localhost'
+Port = 2222
 KeyFileName = None
 
 TEMP_DIR = tempfile.gettempdir()
@@ -243,9 +243,9 @@ def load_js_file(session, filename):
     source = ''
     bridge_path = os.path.join(os.path.dirname(frida_tools.__file__), 'bridges', 'objc.js')
     if os.path.exists(bridge_path):
-        with codecs.open(bridge_path, 'r', 'utf-8') as f:
+        with open(bridge_path, 'r', encoding='utf-8') as f:
             source = f.read() + '\nglobalThis.ObjC = bridge;\n'
-    with codecs.open(filename, 'r', 'utf-8') as f:
+    with open(filename, 'r', encoding='utf-8') as f:
         source = source + f.read()
     script = session.create_script(source)
     script.on('message', on_message)
@@ -352,7 +352,7 @@ if __name__ == '__main__':
             (session, display_name, bundle_identifier) = open_target_app(device, name_or_bundleid)
             if output_ipa is None:
                 output_ipa = display_name
-            output_ipa = re.sub('\.ipa$', '', output_ipa)
+            output_ipa = re.sub(r'\.ipa$', '', output_ipa)
             if session:
                 start_dump(session, output_ipa)
         except paramiko.ssh_exception.NoValidConnectionsError as e:
